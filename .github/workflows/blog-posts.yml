@@ -1,0 +1,35 @@
+name: Blog Posts
+
+on:
+  schedule:
+    - cron: "43 */6 * * *" # 6시간마다
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Velog
+        uses: gautamkrishnar/blog-post-workflow@v1
+        with:
+          feed_list: "https://v2.velog.io/rss/@k_joon_"
+          comment_tag_name: "VELOG"
+          max_post_count: 5
+          date_format: "yyyy.mm.dd"
+          template: "[$title]($url) <sub>$date</sub>  $newline"
+          commit_message: "chore: update velog posts"
+
+      - name: Tistory
+        uses: gautamkrishnar/blog-post-workflow@v1
+        with:
+          feed_list: "https://bill5500.tistory.com/rss"
+          comment_tag_name: "TISTORY"
+          max_post_count: 5
+          date_format: "yyyy.mm.dd"
+          template: "[$title]($url) <sub>$date</sub>  $newline"
+          commit_message: "chore: update tistory posts"
