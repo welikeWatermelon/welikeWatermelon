@@ -124,7 +124,11 @@
 <table><tr><td valign="top" width="50%">
 
 #### Velog
-<!-- VELOG:START -->
+<!-- VELOG:START -->[약쏙 LLM 앞뒤 검증 — 버전마다 서버로 옮긴 판단들](https://velog.io/@k_joon_/yakssok-llm-validation) <sub>2026.11.13</sub>  
+[약쏙 V6·V7·V7.1 — 지운 것과 남긴 기록 &lpar;리팩토링, 추천 기록&rpar;](https://velog.io/@k_joon_/yakssok-v6-v7) <sub>2026.11.13</sub>  
+[약쏙 V5 — LLM을 남의 데이터로, 무제한으로 못 쓰게 막기 &lpar;소유권, 사용량, 프롬프트 인젝션&rpar;](https://velog.io/@k_joon_/yakssok-v5-security) <sub>2026.11.13</sub>  
+[약쏙 Version 4 — 증상 문장으로 추천하는 대화창 &lpar;MySQL에 벡터 저장, Java로 코사인&rpar;](https://velog.io/@k_joon_/yakssok-version4) <sub>2026.11.13</sub>  
+[약쏙 V2.5와 Version 3 — 약사 리뷰로 제품 추천, 요청 때 LLM 호출은 0회](https://velog.io/@k_joon_/yakssok-version3) <sub>2026.11.13</sub>  
 <!-- VELOG:END -->
 ➡️ [velog.io/@k_joon_](https://velog.io/@k_joon_/posts)
 
