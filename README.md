@@ -1,7 +1,7 @@
 # 안녕하세요, 김영준입니다
 
-> 데이터 정합성과 시스템 안정성에 집착하는 백엔드 개발자입니다.  
-> 단순히 동작하는 것에 만족하지 않고, 장애 상황까지 설계합니다.
+> 당연해 보이는 것도 한 번 더 확인하고 결정하는 백엔드 개발자입니다.  
+> 관성적 도입보다 현재 조건에 맞는 기술을 따지고, AI는 구현 도구로 쓰되 설계와 검증은 직접 맡습니다.
 
 Velog : [https://velog.io/@k_joon_
 ](https://velog.io/@k_joon_/posts)
@@ -12,15 +12,89 @@ Velog : [https://velog.io/@k_joon_
 **Backend**  
 ![Java](https://img.shields.io/badge/Java-007396?style=flat-square&logo=openjdk&logoColor=white)
 ![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=flat-square&logo=springboot&logoColor=white)
+![Spring Data JPA](https://img.shields.io/badge/Spring_Data_JPA-6DB33F?style=flat-square&logo=spring&logoColor=white)
+![Spring AI](https://img.shields.io/badge/Spring_AI-6DB33F?style=flat-square&logo=spring&logoColor=white)
+![WebFlux](https://img.shields.io/badge/WebFlux(Netty)-6DB33F?style=flat-square&logo=spring&logoColor=white)
+![Resilience4j](https://img.shields.io/badge/Resilience4j-555555?style=flat-square)
 
 **Database**  
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL(pg__trgm,_pgvector)-4169E1?style=flat-square&logo=postgresql&logoColor=white)
 ![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
 ![Redis](https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white)
+![Caffeine](https://img.shields.io/badge/Caffeine-555555?style=flat-square)
+
+**Infra**  
+![AWS EC2](https://img.shields.io/badge/AWS_EC2-FF9900?style=flat-square&logo=amazonec2&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
+![Docker Compose](https://img.shields.io/badge/Docker_Compose-2496ED?style=flat-square&logo=docker&logoColor=white)
+![Nginx](https://img.shields.io/badge/Nginx-009639?style=flat-square&logo=nginx&logoColor=white)
+![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
+
+**Monitoring**  
+![k6](https://img.shields.io/badge/k6-7D64FF?style=flat-square&logo=k6&logoColor=white)
+![JFR](https://img.shields.io/badge/JFR-007396?style=flat-square&logo=openjdk&logoColor=white)
+![Prometheus](https://img.shields.io/badge/Prometheus-E6522C?style=flat-square&logo=prometheus&logoColor=white)
+![Grafana](https://img.shields.io/badge/Grafana-F46800?style=flat-square&logo=grafana&logoColor=white)
+
+**AI**  
+![Claude Code](https://img.shields.io/badge/Claude_Code-D97757?style=flat-square&logo=claude&logoColor=white)
+![OpenAI API](https://img.shields.io/badge/OpenAI_API(GPT,_Embedding)-412991?style=flat-square&logo=openai&logoColor=white)
 
 <br>
 
 ## 📂 Projects
+
+### 💊 약쏙
+
+> AI 영양제 추천 서비스 `2026.10 ~ 2026.11`  
+> 설문 · 맞춤 질문 · 증상 대화 기반 추천. LLM 앞뒤를 서버가 검증하는 구조  
+> `Java` `Spring Boot` `Spring AI` `OpenAI(gpt-6.1-sol, gpt-6-luna, text-embedding-3-small)` `MySQL` `Redis` `Nginx` `Docker Compose` `AWS EC2`  
+> 4인 팀
+
+**담당** · AI 추천 백엔드 설계/개발 (성분 추천 · 증상 대화 추천 · LLM 보안)
+
+#### 01. 성분 추천 — 판단은 LLM, 용량/안전은 서버
+
+`실제 GPT 추천 32회 · 금기/용량 오류 0건`
+
+- **문제** · LLM 출력 형식이 매번 같지 않음, 용량 오계산, 금기 성분 노출
+- **해결**
+  - LLM은 맞춤 질문 생성과 필요한 성분 판단만 담당. 질문 흐름은 서버가 상태 태그로 다음 주제를 정함
+  - 출력 형식: OpenAI `response_format`(JSON Schema, `strict`)로 생성 단계에서 강제, 성분은 **enum(서비스 성분 코드 24개)**으로 제한
+  - 서버 검증: 성분 중복, 순위 연속, 용량/단위 짝을 확인하고 실패하면 **틀린 이유를 붙여 1회 재요청**. 그래도 실패하면 결과를 내보내지 않음
+  - 용량: LLM이 아닌 서버가 **KDRI(한국인 영양소 섭취기준) 표**로 계산
+  - 금기: 서버 **규칙 엔진**이 복용 약/질환에 걸리는 성분을 차단하고, 같은 규칙을 "추천 금지 목록"으로 프롬프트에도 반영
+- **고민** · LLM 출력은 일관성을 보장할 수 없음 → 안전과 직결되는 판단(용량, 금기)은 테스트할 수 있는 서버 코드로 처리
+- **성과** · 오류 주입 모의 응답 기준 형식 실패 **20% → 0%**, 용량 오류 **36% → 0%**, 금기 위반 **26% → 0%**. 실제 GPT 32회에서 금기/용량 오류 **0건**
+
+#### 02. 증상 대화 추천 — 인기순 → 약사 리뷰 임베딩 유사도
+
+`약사 8명 리뷰 91건 · 유사도 ≥ 0.3`
+
+- **문제** · 설문은 정해진 선택지만 받아 지금 겪는 증상을 반영하지 못하고, 제품은 증상과 무관한 인기순 추천
+- **해결**
+  - 데이터 준비(월 1회 배치): 약사 유튜브 **8채널 60편** 자막에서 LLM으로 추천 근거 추출 → 임베딩 후 MySQL 저장
+  - 요청 처리: 증상 문장을 LLM이 약·질환·응급 여부 JSON으로 정리 → 코사인 유사도 **0.3 이상** 리뷰만 사용 → **약사별 1표**와 최신성으로 점수화 → 금기 필터
+  - 결과: 성분 카드 최대 3개, 카드당 제품 최대 3개
+  - 응급 증상은 추천 없이 병원/119 안내, 유사 리뷰가 0건이면 대화 내용으로 기존 성분 추천을 비동기 실행(폴백)
+- **트레이드오프** · 벡터 DB 대신 **인메모리 계산** (1536차원 기준 1만 건이어도 약 60MB). 저장소를 인터페이스(`ReviewVectorIndex`)로 분리해 규모가 커지면 교체 가능
+- **성과** · 영상 60편 → 언급 227건 → 제품 87종 구조화, 증상 문장 기반 제품 추천 경로 추가
+
+#### 03. LLM 보안 — 프롬프트 인젝션 이중 방어, 모델 라우팅
+
+`직접 만든 공격 문장 36개 · 정상 문장 8개`
+
+- **문제** · 시스템 지시 탈취, 복용 약 누락 유도, IDOR, 무제한 호출
+- **해결**
+  - 입력: 사용자 입력을 구분자 태그로 감싸 지시가 아닌 데이터로만 처리(입력 속 태그 문자열은 제거). LLM 호출 전 **인젝션 문구 사전 차단**(공백·특수문자 제거 후 매칭)
+  - 출력: 스키마/enum 검증, 화면 안내는 LLM 문장 대신 **서버 고정 문구**만 노출
+  - 복용 약: 서버가 원문에서 약 이름을 **다시 추출**해 LLM 결과와 합집합 → LLM이 약을 빠뜨려도 금기 필터에 반영
+  - 접근: 소유권 검증(남의 데이터는 **404**), Nginx IP 제한, `LlmGuard`(사용자별 분당 10회/하루 100회, 진행 중 1건, 기능별 하루 호출 수, 인젝션 경고 누적 시 정지)
+  - 비용: 복용 약/질환이 있거나 안전 규칙 3개 이상 해당하면 기본 모델, 나머지는 경량 모델로 **라우팅**
+- **고민** · LLM 단계 방어는 완벽할 수 없음 → 복용 약처럼 안전과 직결되는 값은 서버가 한 번 더 채움. 사전 필터는 명백한 공격 문구만 넣어 오탐 방지
+- **성과** · 공격 문장 36개 **100% 차단**, 정상 문장 8개 **오탐 0건**. 라우팅 시 32건 중 13건 경량 처리, 요청당 비용 **$0.0051 → $0.0031**
+
+<br>
 
 ### 🍈 MelonMe
 
