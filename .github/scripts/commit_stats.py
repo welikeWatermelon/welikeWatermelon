@@ -131,7 +131,8 @@ def main():
     try:
         section = build()
     except Exception as e:  # API 오류 시 기존 내용을 유지
-        print(f"commit stats skipped: {e}")
+        body = e.read().decode(errors="ignore")[:300] if hasattr(e, "read") else ""
+        print(f"commit stats skipped: {e} {getattr(e, 'url', '')} {body}")
         return
     new = re.sub(r"(<!--START_SECTION:commits-->).*?(<!--END_SECTION:commits-->)",
                  lambda m: f"{m.group(1)}\n{section}\n{m.group(2)}", text, flags=re.S)
