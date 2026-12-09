@@ -1,7 +1,7 @@
 # 안녕하세요, 김영준입니다
 
-> 데이터 정합성과 시스템 안정성에 집착하는 백엔드 개발자입니다.  
-> 단순히 동작하는 것에 만족하지 않고, 장애 상황까지 설계합니다.
+> 당연해 보이는 것도 한 번 더 확인하고 결정하는 백엔드 개발자입니다.  
+> 관성적 도입보다 현재 조건에 맞는 기술을 따지고, AI는 구현 도구로 쓰되 설계와 검증은 직접 맡습니다.
 
 Velog : [https://velog.io/@k_joon_
 ](https://velog.io/@k_joon_/posts)
@@ -12,11 +12,33 @@ Velog : [https://velog.io/@k_joon_
 **Backend**  
 ![Java](https://img.shields.io/badge/Java-007396?style=flat-square&logo=openjdk&logoColor=white)
 ![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=flat-square&logo=springboot&logoColor=white)
+![Spring Data JPA](https://img.shields.io/badge/Spring_Data_JPA-6DB33F?style=flat-square&logo=spring&logoColor=white)
+![Spring AI](https://img.shields.io/badge/Spring_AI-6DB33F?style=flat-square&logo=spring&logoColor=white)
+![WebFlux](https://img.shields.io/badge/WebFlux(Netty)-6DB33F?style=flat-square&logo=spring&logoColor=white)
+![Resilience4j](https://img.shields.io/badge/Resilience4j-555555?style=flat-square)
 
 **Database**  
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL(pg__trgm,_pgvector)-4169E1?style=flat-square&logo=postgresql&logoColor=white)
 ![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
 ![Redis](https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white)
+![Caffeine](https://img.shields.io/badge/Caffeine-555555?style=flat-square)
+
+**Infra**  
+![AWS EC2](https://img.shields.io/badge/AWS_EC2-FF9900?style=flat-square&logo=amazonec2&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
+![Docker Compose](https://img.shields.io/badge/Docker_Compose-2496ED?style=flat-square&logo=docker&logoColor=white)
+![Nginx](https://img.shields.io/badge/Nginx-009639?style=flat-square&logo=nginx&logoColor=white)
+![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
+
+**Monitoring**  
+![k6](https://img.shields.io/badge/k6-7D64FF?style=flat-square&logo=k6&logoColor=white)
+![JFR](https://img.shields.io/badge/JFR-007396?style=flat-square&logo=openjdk&logoColor=white)
+![Prometheus](https://img.shields.io/badge/Prometheus-E6522C?style=flat-square&logo=prometheus&logoColor=white)
+![Grafana](https://img.shields.io/badge/Grafana-F46800?style=flat-square&logo=grafana&logoColor=white)
+
+**AI**  
+![Claude Code](https://img.shields.io/badge/Claude_Code-D97757?style=flat-square&logo=claude&logoColor=white)
+![OpenAI API](https://img.shields.io/badge/OpenAI_API(GPT,_Embedding)-412991?style=flat-square&logo=openai&logoColor=white)
 
 <br>
 
