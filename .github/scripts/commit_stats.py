@@ -35,32 +35,38 @@ def get(url):
         return json.load(r)
 
 
+def own_repos():
+    repos, page = [], 1
+    while True:
+        batch = get(f"https://api.github.com/users/{USER}/repos?per_page=100&page={page}&type=owner")
+        repos += [r for r in batch if not r["fork"]]
+        if len(batch) < 100:
+            return repos
+        page += 1
+
+
 def commit_times():
+    # 검색 API는 Actions 토큰으로 결과가 비는 경우가 있어, 저장소별 커밋 목록을 직접 읽음
     times = []
-    for page in range(1, 11):  # 검색 API는 최대 1000건
-        data = get(f"https://api.github.com/search/commits?q=author:{USER}"
-                   f"&sort=author-date&order=desc&per_page=100&page={page}")
-        items = data.get("items", [])
-        for it in items:
-            d = it["commit"]["author"]["date"]
-            times.append(datetime.datetime.fromisoformat(d.replace("Z", "+00:00")).astimezone(TZ))
-        if len(items) < 100:
-            break
+    for repo in own_repos():
+        if repo.get("size", 0) == 0:
+            continue
+        for page in range(1, 6):  # 저장소당 최대 500건
+            try:
+                batch = get(f"https://api.github.com/repos/{repo['full_name']}/commits"
+                            f"?author={USER}&per_page=100&page={page}")
+            except urllib.error.HTTPError:
+                break
+            for c in batch:
+                d = c["commit"]["author"]["date"]
+                times.append(datetime.datetime.fromisoformat(d.replace("Z", "+00:00")).astimezone(TZ))
+            if len(batch) < 100:
+                break
     return times
 
 
 def languages():
-    counter = collections.Counter()
-    page = 1
-    while True:
-        repos = get(f"https://api.github.com/users/{USER}/repos?per_page=100&page={page}")
-        for r in repos:
-            if not r["fork"] and r["language"]:
-                counter[r["language"]] += 1
-        if len(repos) < 100:
-            break
-        page += 1
-    return counter
+    return collections.Counter(r["language"] for r in own_repos() if r["language"])
 
 
 def bar(pct):
@@ -89,6 +95,8 @@ def rows(pairs, unit):
 
 def build():
     times = commit_times()
+    if not times:
+        raise RuntimeError("no commits found")
     slots = collections.Counter()
     for t in times:
         h = t.hour
