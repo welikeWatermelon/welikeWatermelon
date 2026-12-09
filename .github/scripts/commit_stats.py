@@ -9,6 +9,7 @@ import json
 import os
 import re
 import unicodedata
+import urllib.error
 import urllib.request
 from zoneinfo import ZoneInfo
 
@@ -22,7 +23,14 @@ BAR = 25
 def get(url):
     headers = {"Accept": "application/vnd.github+json", "User-Agent": "commit-stats"}
     if TOKEN:
-        headers["Authorization"] = f"Bearer {TOKEN}"
+        try:
+            req = urllib.request.Request(url, headers={**headers, "Authorization": f"Bearer {TOKEN}"})
+            with urllib.request.urlopen(req) as r:
+                return json.load(r)
+        except urllib.error.HTTPError as e:
+            # Actions 기본 토큰은 일부 API(커밋 검색 등)에서 403 → 토큰 없이 다시 요청
+            if e.code not in (401, 403):
+                raise
     with urllib.request.urlopen(urllib.request.Request(url, headers=headers)) as r:
         return json.load(r)
 
