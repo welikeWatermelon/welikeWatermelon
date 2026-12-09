@@ -4,6 +4,9 @@ on:
   schedule:
     - cron: "7 16 * * *" # 매일 01:07 KST
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/**']
 
 permissions:
   contents: write

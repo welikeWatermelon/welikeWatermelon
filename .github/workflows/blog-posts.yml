@@ -4,6 +4,13 @@ on:
   schedule:
     - cron: "43 */6 * * *" # 6시간마다
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/**']
+
+concurrency:
+  group: readme-update
+  cancel-in-progress: false
 
 permissions:
   contents: write
