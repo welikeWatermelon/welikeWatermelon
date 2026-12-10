@@ -94,7 +94,7 @@
 ### 🍈 MelonMe — 치료사 자료 공유 · 커뮤니티 플랫폼
 `2026.01 ~ 현재` · `7인 팀(백엔드 2)` · `Java` `Spring Boot` `PostgreSQL` `pgvector` `WebFlux` `Redis`
 
-17개 도메인 모놀리식, SSE 알림 서버만 분리 · 🔗 [melonnetherapists.com](https://www.melonnetherapists.com/)  
+17개 도메인 모놀리식, SSE 알림 서버만 분리 · 🔗 
 **담당** · 검색 · SSE 알림 서버 · 도메인 의존 구조 정리
 
 - pg_trgm + GIN, pgvector HNSW로 키워드/의미 검색 → 응답 **314ms → 0.3ms**, 추가 서버 0대
