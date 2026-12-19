@@ -35,6 +35,7 @@ jobs:
         uses: gautamkrishnar/blog-post-workflow@v1
         with:
           feed_list: "https://bill5500.tistory.com/rss"
+          enable_keepalive: false
           retry_count: 3             # 3번까지 재시도
           retry_wait_time: 30        # 재시도 사
           comment_tag_name: "TISTORY"
