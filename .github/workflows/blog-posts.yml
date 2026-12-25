@@ -24,7 +24,7 @@ jobs:
       - name: Velog
         uses: gautamkrishnar/blog-post-workflow@v1
         with:
-          feed_list: "https://v2.velog.io/rss/@k_joon_"
+          feed_list: "https://v3.velog.io/rss/@k_joon_"
           comment_tag_name: "VELOG"
           max_post_count: 5
           date_format: "yyyy.mm.dd"
